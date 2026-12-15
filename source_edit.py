@@ -12,6 +12,19 @@ for node in doc.xpath("//*[@id]"):
     if key in lookup:raise ValueError("duplicate id "+key)
     lookup[key]=node
 def digest(el):return hashlib.sha256(E.tostring(el,method="c14n",with_comments=True)).hexdigest()
+def sync_style(node,field,old,new):
+    """Keep an inline style declaration in step with the attribute just changed.
+    Inline style outranks presentation attributes, so a stale declaration would win in rendering."""
+    style=node.get("style")
+    if not style:return
+    parts=style.split(";");hit=False
+    for i,part in enumerate(parts):
+        prop,sep,val=part.partition(":")
+        if not sep or prop.strip().lower()!=field:continue
+        cur=val.strip()
+        if cur not in (old,new):raise ValueError("inline style "+field+" overrides attribute; align style value first")
+        parts[i]=prop.strip()+":"+new;hit=True
+    if hit:node.set("style",";".join(parts))
 def transform(node,field,old,new):
     if field=="text":
         if len(node) or node.text!=old:raise ValueError("stale or mixed text; target the tspan")
@@ -23,6 +36,7 @@ def transform(node,field,old,new):
             match=re.fullmatch(r"url\(#([^)]+)\)",new)
             if not match or match[1] not in lookup or E.QName(lookup[match[1]]).localname!="marker":raise ValueError("marker does not resolve")
         node.set(field,new)
+        if field!="style":sync_style(node,field,old,new)
 protected={k:digest(lookup[k]) for k in spec.get("protected",[])};audit=[]
 for op in spec.get("edits",[]):
     node=lookup[op["id"]]
