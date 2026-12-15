@@ -1,0 +1,20 @@
+{
+  "_comment": "模板：figure.py 数据系列输入（XY 折线/散点）。每条 series 必须含 source 与 label；csv 列名与 x/y/error 对应；数值必须有限，误差不得为负。运行：python /skills/weekly-skill/figure.py series.json /app/work/series-out。若案例要求其他编码（柱状/堆叠/对数轴），须按案例另写绘图代码，不要套用本模板。",
+  "title": "REPLACE: 图题（来自来源材料）",
+  "xlabel": "REPLACE: 横轴名 (单位)",
+  "ylabel": "REPLACE: 纵轴名 (单位)",
+  "size": [5.5, 3.5],
+  "dpi": 300,
+  "font": "REPLACE: 字体族名，须覆盖标题与坐标文字",
+  "series": [
+    {
+      "id": "observed",
+      "label": "REPLACE: 图例名（与原文条件一致）",
+      "source": "REPLACE: 文件/页段/表行",
+      "csv": "readings.csv",
+      "x": "REPLACE: 横轴列名",
+      "y": "REPLACE: 纵轴列名",
+      "kind": "line"
+    }
+  ]
+}

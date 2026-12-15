@@ -1,0 +1,40 @@
+{
+  "schema": "schematic-palette/v1",
+  "description": "科研示意图配色与语义编码预设。用于图面统一与图例一致性检查；案例指定色值时以案例为准。",
+  "semantic": {
+    "stroke": "#364952",
+    "node_fill": "#e7f1f3",
+    "node_edge": "#245066",
+    "text": "#203d4b",
+    "group_border": "#476774",
+    "uncertain_dash": "stroke-dasharray 表示不确定，不改变颜色语义"
+  },
+  "relation_encoding": {
+    "arrowhead": "流程 / 激活（flow / activation），有方向依据时才用",
+    "bar_head": "抑制（inhibition，T 形端点）",
+    "no_head": "相关 / 并列（association），无方向依据时不用单向箭头",
+    "open_head": "转运 / 迁移（transport）",
+    "rule": "关系语义由 marker 形状 + 文字标签共同表达，不得只靠颜色区分；改方向必须同时核对 marker 定义与图例"
+  },
+  "bands": [
+    { "code": "L", "color": "#197875", "meaning": "低档（数值低于分界）" },
+    { "code": "H", "color": "#cf641c", "meaning": "高档（数值达到或超过分界）" },
+    { "code": "?", "color": "#adb2bc", "meaning": "缺失/未报告记号（非零，非实测值）" }
+  ],
+  "categorical_okabe_ito": [
+    "#0072B2",
+    "#D55E00",
+    "#009E73",
+    "#CC79A7",
+    "#E69F00",
+    "#56B4E9",
+    "#F0E442",
+    "#000000"
+  ],
+  "contrast_rules": [
+    "每个图例档必须有可见代码（L/H/? 或类别码），与颜色一一对应且互不相同",
+    "彩色仅作冗余编码：灰度打印或色觉障碍下仍能靠代码/形状读懂",
+    "避免红绿单独配对；分类色优先使用色觉友好色板",
+    "白色背景上浅色填充的边框需保持可读（如 #e7f1f3 配 #245066 边）"
+  ]
+}

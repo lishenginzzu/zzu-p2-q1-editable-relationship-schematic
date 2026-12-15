@@ -1,0 +1,19 @@
+{
+  "_comment": "模板：layers.py 输入（有向流程/依赖图）。所有 label/source 为占位文字，使用时替换为真实材料内容与定位。运行：python /skills/weekly-skill/layers.py flow.json /app/work/flow-out",
+  "title": "REPLACE: 图题（来自来源材料）",
+  "size": [8, 4.5],
+  "dpi": 300,
+  "nodes": [
+    { "id": "input", "label": "REPLACE 起始实体", "source": "REPLACE: 文件/页段/表行" },
+    { "id": "branchA", "label": "REPLACE 分支A", "source": "REPLACE: 文件/页段" },
+    { "id": "branchB", "label": "REPLACE 分支B", "source": "REPLACE: 文件/页段" },
+    { "id": "join", "label": "REPLACE 汇合实体", "source": "REPLACE: 文件/页段" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "input", "to": "branchA", "type": "flow", "source": "REPLACE: 原文依据" },
+    { "id": "e2", "from": "input", "to": "branchB", "type": "flow", "source": "REPLACE: 原文依据" },
+    { "id": "e3", "from": "branchA", "to": "join", "type": "flow", "source": "REPLACE: 原文依据" },
+    { "id": "e4", "from": "branchB", "to": "join", "type": "flow", "source": "REPLACE: 原文依据" },
+    { "id": "fb", "from": "join", "to": "input", "type": "flow", "source": "REPLACE: 原文明确写了反馈/循环才保留", "feedback": true, "label": "REPLACE: 反馈条件" }
+  ]
+}

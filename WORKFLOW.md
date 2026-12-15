@@ -66,3 +66,26 @@ python "$S/svg_proof.py" revised.svg proof --before original.svg --protect arrow
 ### 以几何包含表达结构和层级
 仅当来源明确给出“整体—组成部分”或“类别—成员”时使用：python /skills/weekly-skill/hierarchy.py structure.json OUT。输入 root 为完整树，各项含 id、label、source；每个非根节点另给 membership_source，指向它**属于该父节点**的证据。组还可设 members（子对象列表）和 columns（每行几个子对象）；长标题可用明确换行。font 选本机覆盖任务文字的字体，dpi 依工单。例如一个仪器的“读出组件”包含“探头”和“信号表”，而测量先后或信号流向应单独用连接图表达。
 成品 hierarchy.svg 的嵌套 g、文本和边框可独立选择，叶节点及组有稳定 ID，按真实文字宽度与子分组尺寸自动排版。hierarchy-map.json 保存父 ID、成员依据及根 viewBox 的实际边界；工具从最终 SVG 导出 PDF/PNG。若同一对象参与多个关系，不可为了凑树虚构成员，可按原材料绘概念网络并复用实体标识。规范依据：[W3C SVG 2，g 分组](https://www.w3.org/TR/SVG2/struct.html#Groups)；对象层次由案例来源决定。
+
+## 依赖、安装与运行环境
+
+完整安装表（含可选组件、poppler 命令、自查命令）见 `references/export_and_fonts.md`。最低集合：Python 3.10+、`lxml`、`Pillow`、`matplotlib` 3.6+（`figure.py` 需 `layout="constrained"`）、`playwright` + Chromium（`data_legend.py`、`ports_audit.py`、含 marker 的 `svg_proof.py`）；PDF 文本定位需 `PyMuPDF` 或 `pdftotext`；PNG 栅格化需 `pdftoppm`；可选 `Inkscape`、`cairosvg`。上机先跑 `python /skills/weekly-skill/example.py`，三行输出且退出码 0 即核心依赖齐全；再按 `references/export_and_fonts.md` 的 `command -v` 一行确认 poppler/浏览器。
+
+## 字体与导出参数
+
+- `spec["font"]` 必须写本机真实存在的字体族名；`DejaVu Sans` 不含 CJK，中文会出豆腐块（用 `fc-list :lang=zh family` 查可用族名）。`hierarchy.py` 找不到族时会静默回退，字宽测量可能失准，导出后必须目视核对。
+- 导出档位见 `presets/journal_presets.json`（屏幕 150 / 投稿 300 / 线稿 600 / 细密 1200 dpi；线宽与字号下限）。`svg_proof.py --dpi` 决定 PNG 像素（像素 = 页面 pt × dpi/72；600×340 px 的 SVG 在 300 dpi 下为 1875×1063）。
+- 含 `marker`/`pattern`/`mask`/`filter` 的 SVG 必须用 Inkscape 或 Chromium 渲染；`export-check.json` 的 `renderer`、`pixels`、`ink_bounds`、`protected_changes`、`modified`、`changed_pixel_bounds` 是导出检查的书面证据。
+- EPS/TIFF 不由本包脚本产出；案例要求时另行转换并在 `exceptions` 注明转换链与参数。
+
+## 预设、模板与复用
+
+- `presets/journal_presets.json`：导出档位、线宽、字号；`presets/palette.json`：语义色与分类色板（色觉友好）、关系编码规则；`presets/legend_spec.json`：分档/类别/缺失/计数规则（与 `data_legend.py` 行为逐条对应）。
+- `templates/`：`flow_template.json`（`layers.py`）、`hierarchy_template.json`（`hierarchy.py`）、`series_template.json`（`figure.py` 的 `series`，每条须含 `source`）、`edit_plan_template.json`（`source_edit.py` 的 `edits` + `data_legend`）。所有 `REPLACE` 占位必须替换为真实来源与本机实际 ID。
+- 复用方式：复制模板到工作副本 → 替换占位 → 按第 1–6 步跑脚本；预设中的色值/档位若与案例冲突，以案例工单和原文为准。
+
+## 异常处置与维护
+
+- 报错原话 → 处置动作 → `exceptions` 写法见 `references/exception_playbook.md`（覆盖材料缺失、扫描页、描述冲突、图例数据不符、底稿变化、ID 冲突、marker/端口、受保护组、未标 feedback 的环、越界/重叠、字体、无渲染器、空白导出、契约字段）。
+- 维护：脚本无外部状态与个人路径依赖；修改某脚本后先跑 `python /skills/weekly-skill/example.py` 自检，再回归本文件各节示例。`source_edit.py` 的 `original_sha256`/`protected`/`.edit-log.json` 与 `svg_proof.py` 的 `--before --protect` 是回归的固定锚点。
+- 适用边界与已观测的可复核事实见 `references/boundaries_and_evidence.md`；本包不含平台固定案例答案，也不自报分数。

@@ -1,0 +1,50 @@
+{
+  "schema": "schematic-legend-spec/v1",
+  "description": "图例与数据映射规范（与 data_legend.py 的行为逐条对应）。分组或图例的语义来自工单/原文，本文件只固定编码规则。",
+  "numeric_bands": {
+    "fields": ["below", "code", "color", "swatch", "text"],
+    "rules": [
+      "每个 below 是严格上界（x < below 落入本档）；等于分界时进入下一档",
+      "最后一档不填 below，表示开区间上界（x >= 上一分界）",
+      "阈值必须严格递增",
+      "未填 missing 时不得把非数值文本当作数值解析",
+      "仅在源表明确约定缺失记号时添加 missing.tokens；缺失档独立于真实零",
+      "值为 0 按实测值归入相应档并在计数中体现"
+    ]
+  },
+  "categories": {
+    "fields": ["code", "color", "swatch", "text", "value", "label?"],
+    "rules": [
+      "value 必须逐字等于源表分类值；未知类别会停止，不得猜测归并",
+      "label 为可选显示名，空标签非法",
+      "与 numeric bands 二选一，不能混用"
+    ]
+  },
+  "counts": {
+    "unit": "当前条件下每个实体的唯一记录数",
+    "rules": [
+      "每个实体必须恰有一条记录（多行/重复条件会报 ambiguous entity within condition）",
+      "重复出现视图（局部放大）指向同一实体的多个 swatch/text，但只计一次",
+      "空档保留并显示 n=0，不得删行"
+    ]
+  },
+  "rendering": {
+    "legend_text_format": "[CODE] meaning   (n=K)",
+    "entity_text_format": "raw + 空格 + unit + '  [' + code + ']'",
+    "swatch": "必须指向真实可填色图元（path/rect/circle/ellipse/polygon）",
+    "text": "必须指向独立文字叶节点（text/tspan 且无子节点）",
+    "checks_after_write": [
+      "Chromium 计算样式中的 fill 与图例色一致",
+      "映射文字的 textContent 与目标字符串一致",
+      "所有映射标签在画布内且互不重叠（empty/off-page/invisible/overlap 会报错）"
+    ]
+  },
+  "provenance": {
+    "must_record": [
+      "original_sha256 固定底稿",
+      "csv 的 sha256 与逐条 record 行号",
+      "basis 写清分档/类别定义来自哪一页哪一段"
+    ],
+    "rerun_policy": "原表修订后从同一底稿与同一 plan 重新运行到新文件名，保留每次输入快照与 edit-log 便于回退"
+  }
+}

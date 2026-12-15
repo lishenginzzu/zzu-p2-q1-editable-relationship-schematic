@@ -1,0 +1,45 @@
+{
+  "_comment": "模板：source_edit.py 局部编辑计划（旧值守卫 + 可选数据图例绑定）。REPLACE 与示例值仅为占位，不能直接运行；替换成真实来源定位、真实底稿 SHA-256 与本机实际 ID。运行：python /skills/weekly-skill/source_edit.py original.svg plan.json revised.svg",
+  "protected": ["REPLACE: 不得改动的组 ID 列表"],
+  "edits": [
+    {
+      "id": "REPLACE: 目标元素实际 ID",
+      "field": "marker-end",
+      "old": "url(#REPLACE_原标记ID)",
+      "new": "url(#REPLACE_新标记ID)",
+      "source": "REPLACE: 文件/页/段定位",
+      "reason": "REPLACE: 依据原文纠正方向语义（如激活改抑制）"
+    }
+  ],
+  "data_legend": {
+    "_comment": "只需数据联动时保留本块；不需要则整体删除，仅用 edits。",
+    "original_sha256": "REPLACE: sha256(original.svg) 实际值",
+    "csv": "readings.csv",
+    "where": { "condition": "REPLACE: 选定条件值" },
+    "key": "id",
+    "value": "value",
+    "unit_column": "unit",
+    "unit": "REPLACE: 显示单位（如 mV）",
+    "basis": "REPLACE: 分档/类别定义出自哪一页哪一段",
+    "bands": [
+      { "below": 5, "code": "L", "color": "#197875", "swatch": "REPLACE_图例色块ID", "text": "REPLACE_图例文字ID" },
+      { "code": "H", "color": "#cf641c", "swatch": "REPLACE_图例色块ID2", "text": "REPLACE_图例文字ID2" }
+    ],
+    "missing": {
+      "tokens": ["NA", "NR"],
+      "label": "Unreported",
+      "code": "?",
+      "color": "#adb2bc",
+      "swatch": "REPLACE_缺失图例色块ID",
+      "text": "REPLACE_缺失图例文字ID"
+    },
+    "targets": {
+      "REPLACE_实体A": [
+        { "swatch": "REPLACE_实体A色块ID", "text": "REPLACE_实体A文字ID" }
+      ],
+      "REPLACE_实体B": [
+        { "swatch": "REPLACE_实体B色块ID", "text": "REPLACE_实体B文字ID" }
+      ]
+    }
+  }
+}

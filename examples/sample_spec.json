@@ -1,0 +1,35 @@
+{
+  "schema": "schematic-source-edit/v1",
+  "comment": "示例输入：供最小链路自测使用，不是平台固定案例，也不是正式结果。运行方式见同目录 README.md 或 /skills/weekly-skill/example.py。",
+  "title": "Example: two-node flow (sample input, not an official case)",
+  "dpi": 220,
+  "nodes": [
+    {
+      "id": "sample",
+      "label": "Sample",
+      "xy": [
+        0.3,
+        0.5
+      ],
+      "source": "示例段1"
+    },
+    {
+      "id": "readout",
+      "label": "Readout",
+      "xy": [
+        0.7,
+        0.5
+      ],
+      "source": "示例段2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "measurement",
+      "from": "sample",
+      "to": "readout",
+      "type": "flow",
+      "source": "示例段2"
+    }
+  ]
+}

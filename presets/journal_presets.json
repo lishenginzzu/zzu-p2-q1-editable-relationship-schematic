@@ -1,0 +1,60 @@
+{
+  "schema": "schematic-export-preset/v1",
+  "description": "导出目标预设。作为 svg_proof.py --dpi、figure.py / hierarchy.py 的 dpi 与图面参数的起始值；案例工单或目标期刊的明确要求优先于本文件。",
+  "profiles": {
+    "screen_preview": {
+      "dpi": 150,
+      "purpose": "屏幕预览、答辩投影",
+      "min_font_pt": 9,
+      "min_stroke_pt": 0.6,
+      "note": "仅预览，不满足印刷要求"
+    },
+    "manuscript_print": {
+      "dpi": 300,
+      "purpose": "投稿印刷（位图与示意图混排的默认档）",
+      "min_font_pt": 7,
+      "min_stroke_pt": 0.75,
+      "note": "多数期刊示意图/组合图下限；以目标期刊 Guide for Authors 为准"
+    },
+    "line_art_600": {
+      "dpi": 600,
+      "purpose": "纯线稿、结构示意图",
+      "min_font_pt": 6,
+      "min_stroke_pt": 0.5,
+      "note": "线宽/字号过细时优先放大整体尺寸再导出"
+    },
+    "fine_combo_1200": {
+      "dpi": 1200,
+      "purpose": "含微细线或高密度标注的组合图",
+      "min_font_pt": 6,
+      "min_stroke_pt": 0.4,
+      "note": "文件体积大；导出后必须核对预览"
+    }
+  },
+  "line_widths_pt": {
+    "outline": 0.5,
+    "connector": 0.75,
+    "emphasis": 1.25,
+    "group_border": 1.0
+  },
+  "font_sizes_pt": {
+    "panel_title": 10,
+    "node": 11,
+    "legend": 9,
+    "annotation": 8,
+    "min_after_scale": 6
+  },
+  "format_notes": {
+    "svg": "保留文字为 <text>/<tspan>，不转曲；figure.py 默认 svg.fonttype=none；组用 <g id> 命名以便 SVG 局部编辑",
+    "pdf": "嵌入字体但保留可选文字（figure.py 默认 pdf.fonttype=42）；含 marker/pattern/mask/filter 时必须用 Inkscape 或 Chromium 渲染，基础转换器可能丢箭头或涂黑网纹",
+    "png": "由最终 PDF 经 pdftoppm 以 --dpi 栅格化；不直接从源 SVG 截图",
+    "eps_tiff": "本题脚本不直接产出；若案例要求，需另用 Inkscape/ImageMagick 转换后自行核对，并在 exceptions 中注明转换链与参数"
+  },
+  "post_export_checks": [
+    "export-check.json 的 renderer、pixels、ink_bounds 非空且像素与物理尺寸×dpi 一致",
+    "protected_changes 为空（保护组未被改动）",
+    "added/removed/modified 只包含计划内 ID",
+    "changed_pixel_bounds 只在预期局部区域",
+    "打开最终 PNG 目视核对文字、箭头端点、图例与重叠"
+  ]
+}

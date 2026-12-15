@@ -1,0 +1,25 @@
+{
+  "_comment": "模板：hierarchy.py 输入（包含/层级结构树）。仅当原文明确给出整体-组成部分或类别-成员关系时使用；每个非根节点必须有自己的 membership_source。运行：python /skills/weekly-skill/hierarchy.py structure.json /app/work/hier-out",
+  "title": "REPLACE: 图题（来自来源材料）",
+  "font": "REPLACE: 本机覆盖任务文字的字体族名，如 DejaVu Sans",
+  "dpi": 300,
+  "root": {
+    "id": "whole",
+    "label": "REPLACE 整体对象",
+    "source": "REPLACE: 来源定位",
+    "columns": 2,
+    "members": [
+      {
+        "id": "partA",
+        "label": "REPLACE 组成部分A",
+        "source": "REPLACE: 来源定位",
+        "membership_source": "REPLACE: 证明 A 属于整体的原文定位",
+        "members": [
+          { "id": "subA1", "label": "REPLACE 子项1", "source": "REPLACE: 来源定位", "membership_source": "REPLACE: 属于 partA 的原文定位" },
+          { "id": "subA2", "label": "REPLACE 子项2", "source": "REPLACE: 来源定位", "membership_source": "REPLACE: 属于 partA 的原文定位" }
+        ]
+      },
+      { "id": "partB", "label": "REPLACE 组成部分B", "source": "REPLACE: 来源定位", "membership_source": "REPLACE: 证明 B 属于整体的原文定位" }
+    ]
+  }
+}
